@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ParkSmart</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-logo">
+                <img src="{{ url_for('static', filename='images/parksmartlogo.jpeg') }}" alt="ParkSmart Logo" class="logo-img">
+                <h1>ParkSmart</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#faq">FAQs</a></li>
+                <li><a href="#">ABOUT US</a></li>
+                {% if session.get('username') %}
+                    <li><a href="{{ url_for('user_dashboard') }}">Dashboard</a></li>
+                {% endif %}
+                <div class="nav-search">
+                    <input type="text" id="locationInput" placeholder="Search Parking Spot...">
+                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="main-container">
+        <div class="screen">
+            <div class="hero-section">
+                <h1>Find & Book <br/> Smarter with ParkSmart!</h1>
+                <p>Say goodbye to parking struggles. Reserve your spot in seconds and park hassle-free with our smart parking system.</p>
+                <div class="download-buttons">
+                    <a href="#" class="button app-store">
+                        <i class="fa-brands fa-apple"></i>
+                    </a>
+                    <a href="#" class="button google-play">
+                        <i class="fa-brands fa-google-play"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="youtube">
+                <video autoplay loop muted playsinline>
+                    <source src="{{ url_for('static', filename='images/video.mp4') }}" type="video/mp4">
+                </video>
+            </div>
+        </div>
+
+        <div class="three-parts">
+            <div class="content-section">
+                How It Works?
+            </div>
+
+            <div class="image-text-container">
+                <div class="content-boxs">
+                    <img src="{{ url_for('static', filename='images/image1.png') }}" alt="Logo">
+                    <span>Enter your <b>destination</b> and find available parking spots nearby.</span>
+                </div>
+
+                <div class="arrow">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+
+                <div class="content-boxs">
+                    <img src="{{ url_for('static', filename='images/image2.png') }}" alt="Logo">
+                    <span>Choose your <b>preferred slot</b> and make an instant reservation.</span>
+                </div>
+
+                <div class="arrow">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+
+                <div class="content-boxs">
+                    <img src="{{ url_for('static', filename='images/image3.png') }}" alt="Logo">
+                    <span><b>Park Smartly</b> — navigate to your booked spot and enjoy a seamless parking experience!</span>
+                </div>
+            </div>
+
+            <div class="ticket-para">
+                <h2>[One click = your parking spot reserved instantly]</h2>
+            </div>
+        </div>
+
+        <div class="why-section">
+            <div class="header-row">
+                <h1>Why Choose ParkSmart?</h1>
+            </div>
+            <div class="item-box">
+                <div class="rows">
+                    <div class="inner-row-boxs">
+                        <img src="{{ url_for('static', filename='images/image4.png') }}" alt="Logo">
+                        <p>Real-time updates and <span class="highlight">live slot availability</span>.</p>
+                    </div>
+                    <div class="inner-row-boxs">
+                        <img src="{{ url_for('static', filename='images/image5.png') }}" alt="Logo">
+                        <p><span class="highlight">Smart navigation</span> to guide you directly to your parking space.</p>
+                    </div>
+                    <div class="inner-row-boxs">
+                        <img src="{{ url_for('static', filename='images/image6.png') }}" alt="Logo">
+                        <p><span class="highlight">Secure and verified</span> parking locations across the city.</p>
+                    </div>
+                </div>
+                <div class="rows">
+                    <div class="inner-row-boxs">
+                        <img src="{{ url_for('static', filename='images/image7.png') }}" alt="Logo">
+                        <p><span class="highlight">Track your bookings</span> and manage payments digitally.</p>
+                    </div>
+                    <div class="inner-row-boxs">
+                        <img src="{{ url_for('static', filename='images/image9.png') }}" alt="Logo">
+                        <p><span class="highlight">Transparent pricing</span> — no hidden charges.</p>
+                    </div>
+                    <div class="inner-row-boxs">
+                        <img src="{{ url_for('static', filename='images/image8.png') }}" alt="Logo">
+                        <p><span class="highlight">24/7 customer support</span> for a smooth experience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="compare-section">
+            <div class="heading">
+                <h1>ParkSmart vs Traditional Parking</h1>
+            </div>
+            <div class="main-compare">
+                <div class="youtube2">
+                    <video width="700" height="700" autoplay muted loop>
+                        <source src="{{ url_for('static', filename='images/login2.mp4') }}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="right-table">
+                    <table>
+                        <tr>
+                            <th>Features</th>
+                            <th>ParkSmart</th>
+                            <th>Traditional</th>
+                        </tr>
+                        <tr>
+                            <td class="black">Booking</td>
+                            <td class="grey">Online & Instant</td>
+                            <td class="half-white">Manual</td>
+                        </tr>
+                        <tr>
+                            <td class="black">Availability</td>
+                            <td class="grey">Real-time Tracking</td>
+                            <td class="half-white">Uncertain</td>
+                        </tr>
+                        <tr>
+                            <td class="black">Security</td>
+                            <td class="grey">Verified Locations</td>
+                            <td class="half-white">Not Always</td>
+                        </tr>
+                        <tr>
+                            <td class="black">Payment</td>
+                            <td class="grey">Digital & Cashless</td>
+                            <td class="half-white">Cash Only</td>
+                        </tr>
+                        <tr>
+                            <td class="black">Experience</td>
+                            <td class="grey">Seamless & Smart</td>
+                            <td class="half-white">Time-consuming</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="working-video">
+            <div class="work-head">
+                <h1>How Online Parking Works</h1>
+            </div>
+            <div class="videos">
+                <div class="youtube2">
+                    <video width="972" height="543" autoplay muted loop>
+                        <source src="{{ url_for('static', filename='images/login_video.mp4') }}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+        </div>
+
+        <div class="prorata-app">
+            <div class="left-app">
+                <div class="videos-container">
+                    <video width="400" height="800" autoplay muted loop>
+                        <source src="{{ url_for('static', filename='images/login4.mp4') }}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+            <div class="right-app">
+                <div class="content">
+                    <p class="para-head">ParkSmart App</p>
+                    <p><span class="para-highlight">Book parking</span> and check slot availability in real time.</p>
+                    <p><span class="para-highlight">Navigation support</span> to reach your spot effortlessly.</p>
+                    <p><span class="para-highlight">Manage all bookings</span> and payments in one place.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="working-video">
+            <div class="work-head exception">
+                <h1>ParkSmart Parking Facilities</h1>
+            </div>
+            <div class="videos">
+                <video width="600" height="1000" autoplay muted loop>
+                        <source src="{{ url_for('static', filename='images/login2.mp4') }}" type="video/mp4">
+                        Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+
+        <div id="faq" class="frequently-questions">
+            <div class="frequent-head">
+                <h1>Frequently Asked Questions</h1>
+            </div>
+            <div class="question-box">
+                <div class="question" data-question="plan">
+                    <p>How do I book a parking slot? <i class="fa-solid fa-chevron-down"></i></p>
+                    <div class="answer">Simply enter your location, choose a slot, and confirm your booking online.</div>
+                </div>
+                <div class="question" data-question="freeze">
+                    <p>Can I cancel or modify my booking? <i class="fa-solid fa-chevron-down"></i></p>
+                    <div class="answer">Yes, you can modify or cancel your booking before your reserved time begins.</div>
+                </div>
+                <div class="question" data-question="trainer">
+                    <p>Is there any extra fee for peak hours? <i class="fa-solid fa-chevron-down"></i></p>
+                    <div class="answer">Peak-hour pricing may vary depending on demand and location.</div>
+                </div>
+                <div class="question" data-question="diet">
+                    <p>Do you provide security at parking sites? <i class="fa-solid fa-chevron-down"></i></p>
+                    <div class="answer">Yes, all ParkSmart locations are verified and equipped with 24/7 CCTV monitoring.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="chatbot-container" id="chatbot">
+        <div class="chat-header">
+            🚗 ParkSmart Bot 
+            <button id="toggle-btn">-</button>
+        </div>
+        <div class="chat-body" id="chat-body">
+            <div class="chat-box" id="chat-box">
+                <div class="bot-message">Hi! I'm ParkSmart.<br>We are currently available in <br>GH Raisoni Wadi Campus<br>GH Raisoni Hingna Campus<br>GH Raisoni Dighdoh Campus</div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="user-input" placeholder="Ask something..." />
+                <button onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/chatbot.css') }}">
+    <script src="{{ url_for('static', filename='css/chatbot.js') }}"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            document.querySelectorAll('.question').forEach(question => {
+                question.addEventListener('click', () => {
+                    const answer = question.querySelector('.answer');
+                    const icon = question.querySelector('i');
+
+                    const isVisible = answer.style.display === 'block';
+
+                    document.querySelectorAll('.answer').forEach(a => a.style.display = 'none');
+                    document.querySelectorAll('.question i').forEach(i => i.className = 'fa-solid fa-chevron-down');
+
+                    if (!isVisible) {
+                        answer.style.display = 'block';
+                        icon.className = 'fa-solid fa-chevron-up';
+                    }
+                });
+            });
+
+            const availableLocations = {
+                "gh raisoni sadar": "/ghr_sadar",
+                "gh raisoni wadi": "/ghr_wadi",
+                "gh raisoni dighdoh": "/ghr_dighdoh"
+            };
+
+            const input = document.getElementById("locationInput");
+            const searchBtn = document.getElementById("searchBtn");
+
+            function findLocation(query) {
+                query = query.trim().toLowerCase();
+                if (!query) return null;
+
+                if (availableLocations[query]) return availableLocations[query];
+
+                for (const loc in availableLocations) {
+                    if (loc.toLowerCase().includes(query)) {
+                        return availableLocations[loc];
+                    }
+                }
+
+                return null;
+            }
+
+            searchBtn.addEventListener("click", () => {
+                const userInput = input.value;
+                const path = findLocation(userInput);
+
+                if (path) {
+                    window.location.href = path;
+                } else {
+                    const availableList = Object.keys(availableLocations)
+                        .map(loc => loc.replace(/\b\w/g, l => l.toUpperCase()))
+                        .join(", ");
+                    alert(`🚧 We are only available in ${availableList} for now.`);
+                }
+            });
+
+            const video = document.getElementById('parksmartVideo');
+            if (video) {
+                video.muted = true;
+                video.volume = 0;
+                video.play().catch(() => {
+                    console.warn("Autoplay prevented by browser, user interaction required.");
+                });
+            }
+
+            window.goToLocation = (location) => {
+                const path = findLocation(location);
+                if (path) {
+                    window.location.href = path;
+                } else {
+                    alert("Location not found!");
+                }
+            };
+        });
+    </script>
+
+</body>
+</html>
